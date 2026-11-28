@@ -1,0 +1,14 @@
+
+version: 2
+
+sources:
+  - name: housing_raw
+    database: nyc-housing-data-warehouse
+    schema: housing_raw
+
+    tables:
+      - name: raw_311
+        description: "Raw NYC 311 housing complaint records"
+
+      - name: raw_hpd
+        description: "Raw HPD housing maintenance code violations"
