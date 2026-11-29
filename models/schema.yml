@@ -1,0 +1,191 @@
+
+version: 2
+
+models:
+
+  # Staging Models
+
+  - name: stg_311
+    columns:
+      - name: unique_key
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_hpd
+    columns:
+      - name: violationid
+        tests:
+          - unique
+          - not_null
+
+  # Conformed Dimensions
+
+  - name: dim_date
+    columns:
+      - name: date_dim_id
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_location
+    columns:
+      - name: location_dim_id
+        tests:
+          - unique
+          - not_null
+
+  # 311 Dimensions
+
+  - name: dim_complaint_type
+    columns:
+      - name: complaint_type_dim_id
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_agency
+    columns:
+      - name: agency_dim_id
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_channel
+    columns:
+      - name: channel_dim_id
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_complaint_status
+    columns:
+      - name: complaint_status_dim_id
+        tests:
+          - unique
+          - not_null
+
+  # HPD Dimensions
+
+  - name: dim_violation
+    columns:
+      - name: violation_dim_id
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_violation_class
+    columns:
+      - name: violation_class_dim_id
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_hpd_status
+    columns:
+      - name: hpd_status_dim_id
+        tests:
+          - unique
+          - not_null
+
+  # 311 Fact Table
+
+  - name: fact_311_complaints
+    columns:
+      - name: fk_date
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_dim_id
+
+      - name: fk_location
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_location')
+                field: location_dim_id
+
+      - name: fk_complaint_type
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_complaint_type')
+                field: complaint_type_dim_id
+
+      - name: fk_agency
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_agency')
+                field: agency_dim_id
+
+      - name: fk_channel
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_channel')
+                field: channel_dim_id
+
+      - name: fk_complaint_status
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_complaint_status')
+                field: complaint_status_dim_id
+
+      - name: complaint_count
+        tests:
+          - not_null
+
+  # HPD Fact Table
+
+  - name: fact_hpd_violations
+    columns:
+      - name: fk_date
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_dim_id
+
+      - name: fk_location
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_location')
+                field: location_dim_id
+
+      - name: fk_violation
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_violation')
+                field: violation_dim_id
+
+      - name: fk_violation_class
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_violation_class')
+                field: violation_class_dim_id
+
+      - name: fk_hpd_status
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_hpd_status')
+                field: hpd_status_dim_id
+
+      - name: violation_count
+        tests:
+          - not_null
