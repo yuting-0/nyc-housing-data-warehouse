@@ -9,7 +9,7 @@ SELECT
     UPPER(TRIM(boro)) AS boro,
     UPPER(TRIM(class)) AS class,
 
-    DATE(inspectiondate) AS inspection_date
+    DATE(SAFE_CAST(inspectiondate AS TIMESTAMP)) AS inspection_date
 
 FROM {{ source('housing_raw', 'raw_hpd') }}
 

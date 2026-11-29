@@ -4,13 +4,13 @@ WITH locations AS (
     SELECT
         bbl,
         buildingid AS building_id,
-        boroid,
+        SAFE_CAST(boroid AS INT64) AS boroid,
         boro AS borough,
         housenumber AS house_number,
         streetname,
         zip AS postcode,
-        block,
-        lot,
+        SAFE_CAST(block AS INT64) AS block,
+        SAFE_CAST(lot AS INT64) AS lot,
         CAST(communityboard AS STRING) AS communityboard,
         censustract AS census_tract
     FROM {{ ref('stg_hpd') }}

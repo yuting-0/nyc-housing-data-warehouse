@@ -9,11 +9,14 @@ SELECT
     UPPER(TRIM(borough)) AS borough,
     UPPER(TRIM(complaint_type)) AS complaint_type,
 
-    DATE(created_date) AS complaint_date,
+    DATE(SAFE_CAST(created_date AS TIMESTAMP)) AS complaint_date,
 
     CASE
-        WHEN closed_date >= created_date
-        THEN TIMESTAMP_DIFF(closed_date, created_date, MINUTE) / 1440.0
+        WHEN SAFE_CAST(closed_date AS TIMESTAMP) >= SAFE_CAST(created_date AS TIMESTAMP)
+        THEN TIMESTAMP_DIFF(
+                SAFE_CAST(closed_date AS TIMESTAMP),
+                SAFE_CAST(created_date AS TIMESTAMP),
+                MINUTE) / 1440.0
         ELSE NULL
     END AS days_to_close
 
