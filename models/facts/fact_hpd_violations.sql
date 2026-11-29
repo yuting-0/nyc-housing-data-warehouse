@@ -13,8 +13,8 @@ LEFT JOIN {{ ref('dim_date') }} AS d
 LEFT JOIN {{ ref('dim_location') }} AS l
     ON stg.bbl = l.bbl
 LEFT JOIN {{ ref('dim_violation') }} AS v
-    ON stg.novdescription = v.novdescription
-    AND stg.rentimpairing = v.rentimpairing
+    ON COALESCE(stg.novdescription, '') = COALESCE(v.novdescription, '')
+    AND COALESCE(stg.rentimpairing, '') = COALESCE(v.rentimpairing, '')
 LEFT JOIN {{ ref('dim_violation_class') }} AS c
     ON stg.class = c.class
 LEFT JOIN {{ ref('dim_hpd_status') }} AS s

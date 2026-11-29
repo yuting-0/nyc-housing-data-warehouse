@@ -17,8 +17,8 @@ LEFT JOIN {{ ref('dim_location') }} AS l
     ON stg.bbl = l.bbl
 LEFT JOIN {{ ref('dim_complaint_type') }} AS c
     ON stg.complaint_type = c.complaint_type
-    AND stg.descriptor = c.descriptor
-    AND stg.resolution_description = c.resolution_description
+    AND COALESCE(stg.descriptor, '') = COALESCE(c.descriptor, '')
+    AND COALESCE(stg.resolution_description, '') = COALESCE(c.resolution_description, '')
 LEFT JOIN {{ ref('dim_agency') }} AS a
     ON stg.agency = a.agency
     AND stg.agency_name = a.agency_name
